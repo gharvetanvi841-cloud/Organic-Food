@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>w3 school html tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            background-image: url("Images/grape.jpg");
+            height: 100%;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .overlay {
+            position: absolute;
+            color: white;
+            padding: 40px;
+            max-width: 600px;
+            left: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .badge {
+            margin-bottom: 20px;
+        }
+
+        .circle {
+            border: 3px solid white;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            text-align: center;
+            padding: 15px;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            font-size: 14px;
+            margin-bottom: 5px;
+            margin-top: 6px;
+        }
+
+        .text {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .percent {
+            font-size: 18px;
+            margin-top: 8px;
+        }
+
+        .overlay h1 {
+            font-family: "Dynalight", cursive;
+            font-size: 60px;
+            font-weight: lighter;
+            margin-bottom: 10px;
+        }
+
+        hr {
+            border: 2px solid white;
+            margin: 15px 0 20px;
+            width: 100%;
+        }
+
+        .overlay p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: white;
+            color: black;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .overlay {
+                padding: 20px;
+                left: 5%;
+                right: 5%;
+                max-width: 90%;
+                text-align: center;
+            }
+
+            .circle {
+                width: 100px;
+                height: 100px;
+                font-size: 13px;
+                padding: 10px;
+                margin: 0 auto 15px;
+            }
+
+            .overlay h1 {
+                font-size: 40px;
+            }
+
+            .overlay p {
+                font-size: 16px;
+            }
+
+            .btn {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .overlay h1 {
+                font-size: 32px;
+            }
+
+            .overlay p {
+                font-size: 14px;
+            }
+
+            .circle {
+                width: 80px;
+                height: 80px;
+                padding: 8px;
+                font-size: 11px;
+            }
+
+            .stars,
+            .text,
+            .percent {
+                font-size: 12px;
+            }
+
+            .btn {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+        }
+
+
+        .about {
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .about h1 {
+            font-family: "Dynalight", cursive;
+            font-size: 50px;
+            font-weight: lighter;
+            color: #333;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .intro-text {
+            max-width: 800px;
+            margin: 20px auto;
+            font-size: 20px;
+            color: #444;
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .image-container {
+            margin: 30px auto;
+            max-width: 900px;
+            padding: 0 15px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px 15px;
+            opacity: 0.95;
+        }
+
+        .card {
+            background-color: rgba(240, 255, 240, 0.9);
+            padding: 30px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .card .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: green;
+        }
+
+        .card h2 {
+            font-size: 22px;
+            color: #2a7d2e;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .about h1 {
+                font-size: 36px;
+            }
+
+            .intro-text {
+                font-size: 18px;
+            }
+
+            .cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                max-width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about h1 {
+                font-size: 28px;
+            }
+
+            .intro-text {
+                font-size: 16px;
+            }
+
+            .card h2 {
+                font-size: 20px;
+            }
+
+            .card p {
+                font-size: 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        .third-page {
+            padding: 40px 20px;
+        }
+
+        .seasonal {
+            background-color: rgb(233, 250, 233);
+            text-align: center;
+            padding: 40px 20px;
+            margin: 0 auto 40px;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 8px;
+        }
+
+        .seasonal-text {
+            font-family: "Dynalight", cursive;
+            font-size: 60px;
+            font-weight: lighter;
+            margin-bottom: 20px;
+        }
+
+        .paragraph-text {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .test-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .test-card {
+            position: relative;
+            width: 90%;
+            max-width: 340px;
+            height: 420px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .test-card-text {
+            position: absolute;
+            background-color: rgba(209, 240, 209, 0.95);
+            padding: 20px;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-card-text h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: normal;
+        }
+
+        .test-card-text p {
+            font-size: 16px;
+        }
+
+        /* Background Images */
+        #test-card-cheese {
+            background-image: url('Images/cheese.jpg');
+        }
+
+        #test-card-our-farmer {
+            background-image: url('Images/farmer.jpg');
+        }
+
+        #test-card-vegetable-boxes {
+            background-image: url('Images/cabbage.jpg');
+        }
+
+
+        @media (min-width: 768px) {
+            .test-container {
+                flex-wrap: nowrap;
+                justify-content: space-evenly;
+            }
+
+            .test-card {
+                width: 30%;
+            }
+
+            .seasonal-text {
+                font-size: 70px;
+            }
+
+            .paragraph-text {
+                font-size: 20px;
+            }
+        }
+
+        .fourth-page {
+            position: relative;
+            height: 90vh;
+            width: 100%;
+        }
+
+        .apple {
+            background-image: url("Images/apple.jpg");
+            height: 100%;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .apple-text {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 30px;
+            max-width: 800px;
+            margin: auto;
+            top: 50%;
+            transform: translateY(-50%);
+            text-align: left;
+        }
+
+        .apple-text h1 {
+            font-size: 80px;
+            font-family: "Dynalight", cursive;
+            font-weight: lighter;
+        }
+
+        .apple-text p {
+            font-size: 24px;
+            line-height: 1.5;
+            margin: 20px 0;
+        }
+
+        .apple-text button {
+            height: 45px;
+            width: 160px;
+            background-color: #62c255;
+            border: none;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+
+        @media (max-width: 768px) {
+            .apple-text {
+                padding: 20px;
+                text-align: center;
+            }
+
+            .apple-text h1 {
+                font-size: 48px;
+            }
+
+            .apple-text p {
+                font-size: 18px;
+            }
+
+            .apple-text button {
+                width: 140px;
+                height: 40px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .apple-text h1 {
+                font-size: 36px;
+            }
+
+            .apple-text p {
+                font-size: 16px;
+            }
+
+            .apple-text {
+                padding: 15px;
+            }
+        }
+
+        .fifth-page {
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .seasonal-fruits {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgb(233, 250, 233);
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        .seasonal-fruits h1 {
+            font-family: "Dynalight", cursive;
+            font-weight: lighter;
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .seasonal-fruits p {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .image-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .image-grid img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .image-grid img {
+                width: 180px;
+                height: 180px;
+            }
+
+            .seasonal-fruits h1 {
+                font-size: 65px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .seasonal-fruits h1 {
+                font-size: 40px;
+            }
+
+            .seasonal-fruits p {
+                font-size: 16px;
+            }
+
+            .image-grid img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        .sixth-page {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .blueberry {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background-image: url("Images/blueee.jpg");
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .blueberry-text {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            width: 90%;
+            padding: 30px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+        }
+
+        .blueberry-text h1 {
+            font-size: 4rem;
+            font-family: "Dynalight", cursive;
+            font-weight: lighter;
+            margin-bottom: 20px;
+        }
+
+        .blueberry-text p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .contact-form input,
+        .contact-form button {
+            height: 45px;
+            padding: 10px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .contact-form input {
+            flex: 1 1 250px;
+            max-width: 300px;
+        }
+
+        .contact-form button {
+            background-color: #57c557;
+            color: white;
+            width: 140px;
+            cursor: pointer;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .blueberry-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .blueberry-text p {
+                font-size: 1.1rem;
+            }
+
+            .contact-form {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-form input,
+            .contact-form button {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blueberry-text h1 {
+                font-size: 2rem;
+            }
+
+            .blueberry-text p {
+                font-size: 1rem;
+            }
+        }
+
+        .seventh-page {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 80px 20px;
+            position: relative;
+            flex-wrap: wrap;
+            background-color: #fff;
+        }
+
+        .green-line {
+            width: 15px;
+            height: 180px;
+            background-color: #4a7c2c;
+            margin-right: 20px;
+            margin-left: 5%;
+        }
+
+        .content-box {
+            background-color: #e9f5e2;
+            height: 350px;
+            width: 700px;
+            position: absolute;
+            left: 15%;
+            z-index: 0;
+            border-radius: 10px;
+        }
+
+        .seventh-text {
+            z-index: 1;
+            max-width: 650px;
+            padding: 30px;
+            transform: translateX(10%);
+        }
+
+        .seventh-text h2 {
+            font-size: 3.5rem;
+            font-family: 'Brush Script MT', cursive;
+            font-weight: lighter;
+            margin-bottom: 20px;
+        }
+
+        .italic {
+            font-style: italic;
+            font-weight: lighter;
+        }
+
+        .bold-italic {
+            font-style: italic;
+        }
+
+        .seventh-text p {
+            font-size: 1rem;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /*Responsive styles */
+        @media (max-width: 1024px) {
+            .content-box {
+                position: static;
+                width: 90%;
+                height: auto;
+                margin-top: 20px;
+            }
+
+            .seventh-text {
+                transform: none;
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .seventh-text h2 {
+                font-size: 2.5rem;
+            }
+
+            .seventh-text p {
+                font-size: 1rem;
+            }
+
+            .seventh-page {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .green-line {
+                margin-left: 20px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .seventh-text h2 {
+                font-size: 2rem;
+                text-align: left;
+            }
+
+            .seventh-text p {
+                font-size: 0.95rem;
+                text-align: left;
+            }
+
+            .green-line {
+                height: 80px;
+                margin: 0 auto 20px 20px;
+            }
+
+            .seventh-page {
+                padding: 40px 15px;
+            }
+        }
+
+        .eight-page {
+            height: 100vh;
+            border: none;
+        }
+
+        .farmergirl {
+            background-image: url("Images/farmergirl.jpg");
+            background-repeat: no-repeat;
+            height: 100%;
+            width: 100%;
+
+        }
+
+        .footer {
+            background-color: #2e2e2e;
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer p {
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        .footer h4 {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer a {
+            color: #9aca9a;
+            text-decoration: underline;
+            font-size: 0.85rem;
+            margin: 0 5px;
+        }
+
+        .footer a:hover {
+            text-decoration: none;
+        }
+
+        /* ✅ Responsive adjustments */
+        @media (max-width: 768px) {
+            .footer {
+                padding: 30px 15px;
+            }
+
+            .footer p {
+                font-size: 0.95rem;
+            }
+
+            .footer h4 {
+                font-size: 0.85rem;
+            }
+
+            .footer a {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer p {
+                font-size: 0.9rem;
+            }
+
+            .footer h4 {
+                font-size: 0.8rem;
+            }
+
+            .footer a {
+                display: inline-block;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <div class="hero-img"></div>
+        <div class="overlay">
+            <div class="badge">
+                <div class="circle">
+                    <div class="stars">★ ★ ★</div>
+                    <div class="text">ORGANIC</div>
+                    <div class="percent">100%</div>
+                </div>
+            </div>
+            <h1>Organic</h1>
+            <hr>
+            <p>A selection of fresh, seasonal produce delivered straight to your door.</p>
+            <a href="#" class="btn">MORE INFORMATION</a>
+        </div>
+    </div>
+    <section class="about">
+        <h1>About Us</h1>
+        <p class="intro-text">
+            Buy seasonal organic recipe boxes, fruit & veg online at Riverford & order fresh organic meat from our
+            expert butchers. Organic farming is an alternative food production method which prioritises sustainable
+            production practices, respectful use of the countryside and concern for animal welfare.
+        </p>
+
+        <div class="image-container">
+            <img src="Images/vegitables.jpg" alt="Vegetables Background" />
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🥦</div>
+                <h2>Special Offers</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit nullam nunc justo sagittis suscipit ultrices.
+                </p>
+            </div>
+            <div class="card">
+                <div class="icon">🐟</div>
+                <h2>Frozen Food</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit nullam nunc justo sagittis suscipit ultrices.
+                </p>
+            </div>
+            <div class="card">
+                <div class="icon">🧀</div>
+                <h2>Eggs and Cheese</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit nullam nunc justo sagittis suscipit ultrices.
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="third-page">
+        <div class="seasonal">
+            <h1 class="seasonal-text">Seasonal Fruits</h1>
+            <p class="paragraph-text">Organic food is food produced by methods that comply with the standards of organic
+                farming.</p>
+        </div>
+
+        <div class="test-container">
+            <div class="test-card" id="test-card-vegetable-boxes">
+                <div class="test-card-text">
+                    <h1>Vegetable Boxes</h1>
+                    <p>A selection of fresh, seasonal produce delivered straight to your door.</p>
+                </div>
+            </div>
+            <div class="test-card" id="test-card-cheese">
+                <div class="test-card-text">
+                    <h1>Our Cheese</h1>
+                    <p>We love our cheeses, and would be happy to put together a selection for you.</p>
+                </div>
+            </div>
+            <div class="test-card" id="test-card-our-farmer">
+                <div class="test-card-text">
+                    <h1>Our Farm</h1>
+                    <p>A selection of fresh, seasonal produce delivered straight to your door.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="fourth-page">
+        <div class="apple"></div>
+        <div class="apple-text">
+            <h1>Wholesale</h1>
+            <p>To qualify for wholesale pricing you<br> must buy from us in bulk quantities.<br> For some customers that
+                might be a <br>pallet of lemons, or for others it<br> could be a 10kg box of carrots for<br> juicing at
+                home.</p>
+            <button>BUY ONLINE</button>
+        </div>
+    </section>
+    <section class="fifth-page">
+        <div class="seasonal-fruits">
+            <h1>Seasonal Fruits & Veg</h1>
+            <p>Organic food is food produced by methods that comply with the standards of organic farming.</p>
+        </div>
+
+        <div class="image-grid">
+            <img src="images/blueberry.jpg" alt="blueberry">
+            <img src="images/app.jpg" alt="apple">
+            <img src="images/lightapple.jpg" alt="light apple">
+            <img src="images/pumpkin.jpg" alt="pumpkin">
+            <img src="images/coliflower.jpg" alt="cauliflower">
+            <img src="images/redchilly.jpg" alt="red chilly">
+        </div>
+    </section>
+    <section class="sixth-page">
+        <div class="blueberry"></div>
+        <div class="blueberry-text">
+            <h1>Contact us</h1>
+            <p>Get the latest stories about organic,<br> nutrition, health and wellness in your<br> inbox every week!
+            </p>
+            <form class="contact-form">
+                <input type="text" placeholder="Enter your Name" required>
+                <input type="email" placeholder="Enter email" required>
+                <button type="submit">SUBMIT</button>
+            </form>
+        </div>
+    </section>
+    <section class="seventh-page">
+        <div class="green-line"></div>
+        <div class="content-box"></div>
+        <div class="seventh-text">
+            <h2>
+                <span class="italic">How do I know it is</span>
+                <span class="bold-italic">Organic?</span>
+            </h2>
+            <p>
+                All pre-packaged organic food products in Europe which meet organic standards carry the “Euro-Leaf” EU
+                organic logo. <br />
+                The logo also helps you to identify the place of farming e.g. Quisque fringilla sit amet
+                dolor commodo efficitur. Aliquam et sem odio. In ullamcorper nisi nunc, et molestie ipsum
+                iaculis sit amet.
+            </p>
+        </div>
+    </section>
+    <section class="eight-page">
+        <div class="farmergirl"></div>
+    </section>
+    <footer class="footer">
+        <p>Sample footer text</p>
+        <h4>
+            <a href="#">Website Templates</a> created with
+            <a href="#">Website Builder Software</a>.
+        </h4>
+    </footer>
+
+</body>
+
+</html>
